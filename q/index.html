@@ -34,7 +34,8 @@
   <p>Don't have the app yet? AnatomyCards is coming soon to the App Store.</p>
 </main>
 <script>
-  // The quiz is in the link's ?d=… (zlib-compressed JSON in base64url); the app's own link carries it over.
+  // The quiz is in the link's ?d=… (raw-DEFLATE-compressed JSON in base64url, as the app's
+  // NSData .zlib writes it); the app's own link carries it over.
   document.getElementById("open").href = "anatomycards://quiz" + window.location.search;
 
   async function showQuiz() {
@@ -43,7 +44,7 @@
     let b64 = d.replace(/-/g, "+").replace(/_/g, "/");
     b64 += "=".repeat((4 - b64.length % 4) % 4);
     const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate"));
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
     const quiz = JSON.parse(await new Response(stream).text());
     const total = Array.isArray(quiz.q) ? quiz.q.length : 0;
     if (!total) return;
