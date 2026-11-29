@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "B238742232.com.kristof.AnatomyCards",
+          "5CNBXRT8Y8.com.dori.AnatomyCards"
+        ],
+        "components": [
+          { "/": "/q", "comment": "A shared quiz" },
+          { "/": "/q/*", "comment": "A shared quiz" }
+        ]
+      }
+    ]
+  }
+}
