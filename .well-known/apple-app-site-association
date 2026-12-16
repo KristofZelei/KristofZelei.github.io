@@ -3,8 +3,7 @@
     "details": [
       {
         "appIDs": [
-          "B238742232.com.kristof.AnatomyCards",
-          "5CNBXRT8Y8.com.dori.AnatomyCards"
+          "B238742232.com.kristof.AnatomyCards"
         ],
         "components": [
           { "/": "/q", "comment": "A shared quiz" },
